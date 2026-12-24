@@ -1,0 +1,141 @@
+/* The map is part of the palace itself — no character rail or opaque panel. */
+body[data-screen=home]{
+ --menu-cream:#fff2ca;--menu-gold:#f5c970;--menu-muted:#f0dfbf;
+ color:var(--menu-cream);background:#9e3567;
+}
+body[data-screen=home] .world{
+ background:linear-gradient(180deg,#98336256 0%,#9b346356 25%,#9c346354 60%,#973263ae 100%),url('assets/castle-hall.jpg') center/cover no-repeat;
+ filter:none!important;
+}
+body[data-screen=home] .world:after{
+ background:radial-gradient(ellipse at center,#a2366916 0%,#98336156 80%,#963262a1);z-index:0
+}
+body[data-screen=home] .starscape{opacity:.5}
+body[data-screen=home] .game-shell{max-width:1600px;padding:22px clamp(15px,3vw,48px) 12px;gap:15px}
+body[data-screen=home] .topbar{
+ background:linear-gradient(120deg,#9e3564bd,#a437688c);border:1px solid #ecca7770;
+ box-shadow:0 9px 35px #4b112c66,inset 0 0 24px #eccf8138;
+ backdrop-filter:blur(10px);border-radius:20px;
+}
+body[data-screen=home] .brand b{color:#ffecc1;text-shadow:0 2px 12px #551c36}
+body[data-screen=home] .brand small{color:#e6c995}
+body[data-screen=home] .round-btn,body[data-screen=home] .jewel-counter{
+ color:#ffe9ab;background:linear-gradient(135deg,#86375bb3,#a5376ad9);border:1px solid #ddbd76a0;
+ box-shadow:0 3px 0 #531c36a8,inset 0 0 10px #cfaa5426;
+}
+body[data-screen=home] main{display:flex;align-items:stretch;justify-content:center;flex:1;min-height:0;gap:0}
+body[data-screen=home] #host{display:none!important}
+body[data-screen=home] #stage{width:100%;flex:1;justify-content:center;min-height:0}
+body[data-screen=home] .castle-menu{
+ width:min(1190px,100%);align-self:center;padding:clamp(18px,4vh,42px) 0 13px;
+ background:none;border:0;box-shadow:none;backdrop-filter:none;overflow:visible;
+ color:var(--menu-cream);
+}
+.castle-menu .panel-heading{margin:0 0 clamp(24px,4.5vh,46px);padding:0 12px;position:relative}
+.castle-menu .panel-heading h1{
+ font-family:Georgia,serif;font-size:clamp(39px,5.5vw,76px);letter-spacing:-1.8px;line-height:1.04;
+ color:#ffecc4;text-shadow:0 3px 2px #712647,0 0 25px #4a192f,0 5px 35px #4d1a2f;
+ margin:0;
+}
+.castle-menu .panel-heading p{color:#fff3d5;font-weight:800;font-size:clamp(16px,2.1vw,22px);text-shadow:0 2px 9px #43162b;margin:10px 0 0}
+.castle-menu .world-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.8vw,24px);align-items:stretch}
+.castle-menu .kingdom,.castle-menu .kingdom:nth-child(n+4){
+ grid-column:span 1;min-height:0;aspect-ratio: .78;max-height:290px;
+ color:#fff7da;padding:20px 8px 18px;
+ border-radius:90px 90px 24px 24px;
+ background:
+  radial-gradient(ellipse at 50% 34%,color-mix(in srgb,var(--tile) 68%,transparent) 0%,transparent 58%),
+  linear-gradient(160deg,color-mix(in srgb,var(--dark) 78%,#9f356a) 4%,#9a3365da 77%);
+ border:2px solid #f4cf7bae;
+ box-shadow:inset 0 0 0 4px #d7b57230,inset 0 0 36px #4d1a329c,0 10px 24px #4e0f2d8c,0 0 20px color-mix(in srgb,var(--tile) 25%,transparent);
+ backdrop-filter:blur(7px);transition:transform .28s cubic-bezier(.2,.72,.26,1.2),box-shadow .25s,border-color .25s;
+ overflow:hidden;position:relative;gap:8px;
+}
+.castle-menu .kingdom:before{
+ width:calc(100% - 13px);height:calc(100% - 13px);inset:6px;transform:none;border-radius:89px 89px 19px 19px;
+ border:1px solid #ffe2a757;background:none;pointer-events:none;
+}
+.castle-menu .kingdom:after{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(123deg,transparent 25%,#fff0 38%,#fff7 50%,transparent 65%);
+ transform:translateX(-140%);transition:transform .65s;
+}
+.castle-menu .kingdom .world-icon{
+ width:clamp(70px,8.4vw,124px);height:clamp(70px,8.4vw,124px);
+ border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--light) 72%,#e2c784),color-mix(in srgb,var(--tile) 65%,#a68865));
+ box-shadow:0 0 0 2px #ffe6a9,0 0 0 5px #d7b77855,0 0 25px color-mix(in srgb,var(--tile) 56%,transparent);
+ overflow:hidden;flex-shrink:0;margin-bottom:11px;
+}
+.castle-menu .kingdom .world-icon .face-art{width:97%;height:97%}
+.castle-menu .kingdom .world-title{
+ font:700 clamp(18px,2vw,27px)/1.08 Georgia,serif;max-width:95%;color:#fff6dc;
+ text-shadow:0 2px 9px #48182e;
+}
+.castle-menu .kingdom .world-sub{color:#ffedbd;opacity:1;font-size:clamp(13px,1.4vw,16px);font-weight:800}
+.castle-menu .kingdom:hover,.castle-menu .kingdom:focus-visible{
+ transform:translateY(-7px) scale(1.025);border-color:#fff1b6;
+ box-shadow:inset 0 0 0 4px #f3d68c55,inset 0 0 40px #aa7e4435,0 17px 29px #4f0f2c99,0 0 40px color-mix(in srgb,var(--tile) 54%,transparent)
+}
+.castle-menu .kingdom:hover:after,.castle-menu .kingdom:focus-visible:after{transform:translateX(140%)}
+.castle-menu .kingdom .earned{background:#a5376a;border-color:#efcc70;color:#ffeaa6}
+.castle-menu .difficulty{
+ width:min(660px,96%);margin:clamp(23px,4vh,40px) auto 0;justify-content:center;
+ padding:11px clamp(13px,2vw,23px);background:#9f3566bb;border:1px solid #e2c58680;
+ border-radius:24px;box-shadow:0 6px 18px #450b2658,inset 0 0 18px #e6c27726;
+ backdrop-filter:blur(10px);gap:16px;
+}
+.castle-menu .difficulty label{color:#ffeec3;font-size:16px;text-shadow:0 2px 6px #44172c}
+.castle-menu .level-choices{gap:6px}
+.castle-menu .level{color:#f7e9c7;background:#ac396caf;border:1px solid #ddc17e75;min-width:44px;min-height:43px;font-size:16px}
+.castle-menu .level.active{color:#6e2546;background:linear-gradient(155deg,#fff3b6,#e2ae56);border-color:#fff3bd;box-shadow:0 0 15px #efbb5d7a,0 3px 0 #ad7333}
+.castle-menu .level-description{font-size:15px;color:#ffeec3;text-shadow:0 2px 7px #4c142e;margin-top:12px}
+body[data-screen=home] footer{color:#f6dfb4;text-shadow:0 2px 6px #46132b}
+body[data-screen=home] .footer-btn{
+ background:#a03566bb;border:1px solid #ecc97878;color:#ffedc9;border-radius:12px;box-shadow:0 3px 10px #421228;
+}
+body[data-screen=home] footer .heart{color:#ffb5d6}
+@keyframes portal-arrive{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:none}}
+.castle-menu .kingdom{animation:portal-arrive .62s cubic-bezier(.2,.72,.26,1.2) backwards}
+.castle-menu .kingdom:nth-child(2){animation-delay:.07s}
+.castle-menu .kingdom:nth-child(3){animation-delay:.14s}
+.castle-menu .kingdom:nth-child(4){animation-delay:.21s}
+.castle-menu .kingdom:nth-child(5){animation-delay:.28s}
+@media(max-width:1000px){
+ .castle-menu .kingdom,.castle-menu .kingdom:nth-child(n+4){aspect-ratio:.74;padding:14px 5px 12px}
+ .castle-menu .kingdom .world-icon{margin-bottom:2px}
+}
+@media(max-width:680px){
+ body[data-screen=home] .game-shell{padding:9px;gap:8px}
+ body[data-screen=home] .world{background-position:center}
+ body[data-screen=home] .topbar{padding:8px;min-height:62px;border-radius:16px}
+ body[data-screen=home] .brand b{font-size:20px}
+ body[data-screen=home] .castle-menu{padding:14px 2px 4px}
+ .castle-menu .panel-heading{margin-bottom:20px;padding:0 4px}
+ .castle-menu .panel-heading h1{font-size:clamp(34px,9vw,50px);letter-spacing:-.7px}
+ .castle-menu .panel-heading p{font-size:16px}
+ .castle-menu .world-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+ .castle-menu .kingdom{grid-column:span 2;min-height:136px;aspect-ratio:auto;border-radius:60px 60px 17px 17px;padding:11px 4px 10px;gap:5px;max-height:none}
+ .castle-menu .kingdom:nth-child(n+4){grid-column:span 3;min-height:128px;aspect-ratio:auto;border-radius:63px 63px 17px 17px}
+ .castle-menu .kingdom:before{border-radius:60px 60px 13px 13px;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
+ .castle-menu .kingdom .world-icon{width:62px;height:62px;margin-bottom:5px}
+ .castle-menu .kingdom .world-title{font-size:17px;line-height:1.02}
+ .castle-menu .kingdom .world-sub{font-size:12px}
+ .castle-menu .difficulty{width:100%;margin-top:15px;padding:9px 7px;gap:7px;border-radius:16px;flex-wrap:wrap}
+ .castle-menu .difficulty label{font-size:14px}
+ .castle-menu .level{min-width:36px;min-height:35px;padding:5px;font-size:14px}
+ .castle-menu .level-description{font-size:13px;margin-top:8px}
+}
+@media(max-height:620px) and (min-width:681px){
+ .castle-menu .panel-heading{margin-bottom:15px}
+ .castle-menu .panel-heading h1{font-size:clamp(32px,5vw,51px)}
+ .castle-menu .kingdom,.castle-menu .kingdom:nth-child(n+4){aspect-ratio:auto;min-height:160px;max-height:190px}
+ .castle-menu .kingdom .world-icon{width:65px;height:65px;margin-bottom:4px}
+ .castle-menu .difficulty{margin-top:18px}
+}
+/* Menu appears while the last welcome frame melts away. */
+body.menu-reveal[data-screen=home] .castle-menu .panel-heading{animation:portal-arrive .7s ease-out backwards}
+body.menu-reveal[data-screen=home] .castle-menu .kingdom{animation-delay:.12s}
+body.menu-reveal[data-screen=home] .castle-menu .kingdom:nth-child(2){animation-delay:.2s}
+body.menu-reveal[data-screen=home] .castle-menu .kingdom:nth-child(3){animation-delay:.28s}
+body.menu-reveal[data-screen=home] .castle-menu .kingdom:nth-child(4){animation-delay:.36s}
+body.menu-reveal[data-screen=home] .castle-menu .kingdom:nth-child(5){animation-delay:.44s}

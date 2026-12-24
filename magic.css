@@ -1,0 +1,87 @@
+/* Cinematic polish and high-quality collectible card artwork */
+.magic-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:102}
+.card-back{background:url('assets/royal-card.jpg') center/100% 100% no-repeat;box-shadow:0 5px 0 #7c294d,0 10px 17px #62213d60,0 0 0 1px #d6b557;border:1px solid #ffdd98;overflow:hidden}
+.card-back:before{inset:0;border:0;border-radius:inherit;background:linear-gradient(128deg,transparent 12%,#fff0 29%,#ffddec66 44%,#fffde98f 48%,#ffa0d355 52%,transparent 70%);transform:translateX(-150%);animation:card-glint 7s ease-in-out infinite;animation-delay:calc(var(--i)*-.4s);z-index:2}
+.card-back:after,.back-medallion,.back-star{display:none}
+.memory-card{transform-style:preserve-3d;transform-origin:center bottom;perspective:1200px;animation:royal-deal .65s cubic-bezier(.16,.83,.27,1.18) backwards;animation-delay:calc(var(--i)*55ms)}
+.card-inner{transition:transform .64s cubic-bezier(.16,.74,.21,1.12)}
+.card-front{border:3px solid #f8d981;background:linear-gradient(125deg,#fff2ba,#fff1f7 40%,#ffe7ab 82%,#fff9ef);box-shadow:inset 0 0 0 2px #fff,0 5px 0 #ad854c,0 8px 17px #ae336a50;isolation:isolate;padding:5px}
+.card-front:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(130deg,transparent 25%,#fff9 43%,#ffb4d359 50%,#ffa1d54d 56%,transparent 71%);mix-blend-mode:screen;transform:translateX(-140%);z-index:2}
+.memory-card.reveal-pulse .card-front:after,.memory-card.matched .card-front:after{animation:holo-sweep .85s ease-out forwards}
+.memory-card.reveal-pulse{animation:card-rise .68s cubic-bezier(.16,.75,.2,1.08)}
+.memory-card.matched .card-front{background:linear-gradient(132deg,#fff6c9,#f6ffd8,#fff9f2);border-color:#eabc51;box-shadow:0 0 0 2px #fff4c0,0 0 21px #ffdf7c,0 5px 0 #bb9746}
+.card-grid.deal-pending .memory-card{visibility:hidden;animation:none}
+.card-grid.dealt .memory-card{visibility:visible;animation:royal-deal .62s cubic-bezier(.17,.75,.27,1.18) backwards;animation-delay:calc(var(--i)*45ms)}
+@keyframes card-glint{0%,75%,100%{transform:translateX(-150%)}88%{transform:translateX(150%)}89%{transform:translateX(150%)}}
+@keyframes holo-sweep{to{transform:translateX(140%)}}
+@keyframes royal-deal{0%{opacity:0;transform:translate3d(0,-95px,-70px) rotateX(50deg) rotateZ(-15deg) scale(.35)}75%{opacity:1;transform:translate3d(0,3px,0) rotateZ(2deg) scale(1.04)}100%{transform:none}}
+@keyframes card-rise{0%,100%{transform:translateZ(0)}45%{transform:translateY(-9px) scale(1.045);filter:drop-shadow(0 0 8px #fbd888)}}
+.princess .cheer-pose{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;opacity:0;transition:opacity .2s ease-out}
+.princess.celebrating .idle-pose{opacity:0}
+.princess.celebrating .cheer-pose{opacity:1;animation:princess-jump .85s cubic-bezier(.22,.6,.28,1.15) both}
+.princess .idle-pose{transition:opacity .17s ease-out}
+@keyframes princess-jump{0%{transform:scale(.96) translateY(9px)}42%{transform:scale(1.07) translateY(-21px) rotate(-2deg)}76%{transform:translateY(1px) rotate(1deg)}100%{transform:none}}
+.cinematic{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:96;isolation:isolate;animation:cinema-fade 1.35s ease-out both}
+.cinema-vignette{position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse at center,#a42f63d1 0%,#a43768db 60%,#97325fe6 100%);backdrop-filter:blur(5px)}
+.portal-rings{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(65vw,510px);aspect-ratio:1;z-index:-1;border-radius:50%;background:radial-gradient(#fff0 20%,#f17eb31f 40%,#f7d38e5f 55%,transparent 72%);filter:drop-shadow(0 0 12px #f9d98a)}
+.portal-rings i{position:absolute;inset:3%;border-radius:50%;border:2px solid #ffde91a6;border-top-color:#fff9d7;border-bottom-color:#c8478175;box-shadow:0 0 13px #ffd58670,inset 0 0 11px #ffe0a95e;animation:spin 3s linear infinite}
+.portal-rings i:nth-child(2){inset:13%;border:3px dashed #ffc6df9d;animation:spin 6s linear infinite reverse}
+.portal-rings i:nth-child(3){inset:23%;border:1px solid #fff2b0;animation:spin 2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes cinema-fade{0%{opacity:0;transform:scale(1.02)}10%,79%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.04)}}
+.match-showcase{position:relative;text-align:center;color:#fff6c9;display:grid;gap:14px;place-items:center}
+.match-banner,.deal-label{font:700 clamp(28px,5vw,58px)/1.06 Georgia,serif;letter-spacing:1px;color:#ffe5a0;text-shadow:0 3px #6f3b40,0 0 18px #edbb59;animation:banner-arrive .62s cubic-bezier(.15,.8,.2,1.18) both}
+@keyframes banner-arrive{0%{opacity:0;transform:translateY(-15px) scale(.8)}100%{opacity:1;transform:none}}
+.cinema-card-pair{perspective:1000px;display:flex;gap:16px;align-items:center;justify-content:center;min-height:205px}
+.cinema-card{width:clamp(100px,19vw,185px);aspect-ratio:4/5;position:relative;border:3px solid #ffcd69;border-radius:18px;background:linear-gradient(145deg,#fffad4,#f8bcd5,#ffedb8);box-shadow:inset 0 0 0 2px #fff7ce,0 0 0 2px #a16c3b,0 0 32px #ffcf6b8c,0 14px 21px #4d112ca1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;padding:6px;animation:hero-card-left 1.2s cubic-bezier(.22,.7,.22,1) both;transform-origin:center center}
+.cinema-card.copy-1{animation-name:hero-card-right}
+.cinema-card:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 22%,#fff9 49%,#ffc4dd70 52%,transparent 78%);animation:holo-sweep .9s .3s ease-out both;mix-blend-mode:screen;pointer-events:none}
+.cinema-card .cinema-art{width:100%;height:75%;display:grid;place-items:center;border-radius:12px;overflow:hidden}
+.cinema-card .face-art{width:100%;height:auto;aspect-ratio:1}
+.cinema-card .face-emoji{font-size:clamp(54px,10vw,115px)}
+.cinema-card span:not(.face-art):not(.face-emoji){font-weight:900;color:#9e3563;font-size:clamp(15px,2.4vw,24px)}
+.cinema-card b{position:absolute;top:6px;right:7px;color:#cb921b;text-shadow:0 0 6px #fff;font-size:24px}
+.match-subtitle,.deal-subtitle{font-size:clamp(17px,2vw,24px);font-weight:900;color:#fff6d6;animation:banner-arrive .55s .15s both;text-shadow:0 2px 6px #7a294c}
+@keyframes hero-card-left{0%{transform:translateX(-210px) rotateY(100deg) rotateZ(-25deg) scale(.4);opacity:0}43%{transform:translateX(5px) rotateY(-10deg) rotateZ(-7deg) scale(1.05);opacity:1}70%{transform:rotateY(7deg) rotateZ(-4deg) scale(1)}100%{transform:translateY(-6px) rotateZ(-5deg) scale(1.02)}}
+@keyframes hero-card-right{0%{transform:translateX(210px) rotateY(-100deg) rotateZ(25deg) scale(.4);opacity:0}43%{transform:translateX(-5px) rotateY(10deg) rotateZ(7deg) scale(1.05);opacity:1}70%{transform:rotateY(-7deg) rotateZ(4deg) scale(1)}100%{transform:translateY(-6px) rotateZ(5deg) scale(1.02)}}
+.deal-cinema{animation-duration:1.55s}
+.deal-scene{display:grid;place-items:center;gap:9px;position:relative}
+.deal-chest{width:min(310px,70vw);height:min(280px,58vw);position:relative;display:flex;justify-content:center;align-items:flex-end;animation:chest-arrive .55s cubic-bezier(.14,.75,.21,1.25) both}
+.deal-chest img{position:absolute;bottom:0;width:100%;height:100%;object-fit:contain;z-index:2;filter:drop-shadow(0 10px 15px #42152a75)}
+.chest-light{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:95%;height:100%;background:radial-gradient(ellipse at 50% 65%,#fffde1 0,#ffdf809f 13%,#f6c56c77 30%,transparent 65%);z-index:0;animation:light-rise 1.5s both}
+.flying-cards{position:absolute;left:50%;top:40%;z-index:3;perspective:1000px}
+.flying-cards i{position:absolute;width:80px;aspect-ratio:4/5;border-radius:8px;background:url('assets/royal-card.jpg') center/cover;box-shadow:0 0 14px #ffd771ab,0 5px 14px #621537a8;border:1px solid #ffde8f;animation:card-cast 1.1s calc(.25s + var(--i)*45ms) cubic-bezier(.16,.67,.23,1) both}
+@keyframes chest-arrive{from{transform:scale(.1) translateY(150px) rotateZ(-10deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes card-cast{0%{opacity:0;transform:translate(-50%,0) rotateX(55deg) scale(.2)}30%{opacity:1;transform:translate(calc(-50% + var(--x)*.6),-100px) rotateZ(var(--r)) scale(1)}75%{opacity:1;transform:translate(calc(-50% + var(--x)), -150px) rotateZ(var(--r)) rotateY(12deg) scale(.9)}100%{opacity:0;transform:translate(calc(-50% + var(--x)*1.4), -290px) rotateZ(var(--r)) rotateY(65deg) scale(.15)}}
+@keyframes light-rise{0%{opacity:0;transform:translate(-50%,-35%) scale(.35)}35%,70%{opacity:1;transform:translate(-50%,-50%) scale(1.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
+.royal-reward{width:min(300px,75vw);height:218px;position:relative;display:grid;place-items:center;margin:6px 0 2px;isolation:isolate}
+.reward-rays{position:absolute;inset:-18%;z-index:-2;border-radius:50%;background:repeating-conic-gradient(from 20deg,#ffdc814a 0deg 12deg,transparent 12deg 29deg);mask-image:radial-gradient(#000,transparent 68%);animation:spin 18s linear infinite}
+.reward-rings{position:absolute;width:175px;height:175px;border-radius:50%;top:0;left:50%;transform:translateX(-50%);background:radial-gradient(#fff4b4a6,transparent 66%);box-shadow:0 0 20px #ffd87d50}
+.reward-rings i{position:absolute;inset:3px;border:2px dashed #eab853a0;border-radius:50%;animation:spin 9s linear infinite}
+.reward-rings i:nth-child(2){inset:17px;border:1px solid #d9ad6d;animation-direction:reverse}
+.chest-image{position:absolute;width:215px;height:155px;bottom:0;display:grid;place-items:center;animation:chest-arrive .7s both}
+.chest-image img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 7px 9px #b56d8a6b)}
+.floating-crystal{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:2;animation:gem-lift 1.1s cubic-bezier(.12,.72,.19,1.2) both,gem-hover 3s 1.1s ease-in-out infinite}
+.faceted-gem{position:relative;display:block;width:94px;height:112px;background:linear-gradient(150deg,var(--gem1),var(--gem2) 40%,var(--gem3));clip-path:polygon(50% 0,85% 18%,100% 50%,50% 100%,0 50%,15% 18%);filter:drop-shadow(0 0 14px var(--gem2));animation:gem-turn 4s ease-in-out infinite;isolation:isolate}
+.faceted-gem i,.faceted-gem b,.faceted-gem em{position:absolute;inset:0}
+.faceted-gem i{background:linear-gradient(30deg,var(--gem3),var(--gem1));clip-path:polygon(50% 0,61% 44%,50% 100%,34% 44%,0 50%,15% 18%)}
+.faceted-gem b{background:linear-gradient(155deg,#fff8,var(--gem2) 45%,var(--gem3));clip-path:polygon(50% 0,85% 18%,100% 50%,61% 44%)}
+.faceted-gem em{background:linear-gradient(25deg,var(--gem3),var(--gem2),#fff5);clip-path:polygon(34% 44%,61% 44%,100% 50%,50% 100%,0 50%)}
+.coronation-crown{font-family:Georgia,serif;font-size:105px;line-height:1.1;background:linear-gradient(#fff2b4,#dca84f 45%,#ffeb9f 55%,#ab6b23);color:transparent;background-clip:text;filter:drop-shadow(0 0 5px #f3d17f)}
+.reward-spark{position:absolute;color:#c78b2e;font-size:31px;text-shadow:0 0 13px #ffce50;animation:float 2.5s infinite alternate}
+.rs1{left:16%;top:22%}.rs2{right:13%;top:12%;animation-delay:.6s}.rs3{right:22%;top:46%;animation-delay:1.2s}
+@keyframes gem-lift{0%{transform:translate(-50%,105px) scale(.15) rotate(-90deg);opacity:0}70%{opacity:1;transform:translate(-50%,-11px) scale(1.14)}100%{transform:translateX(-50%) scale(1)}}
+@keyframes gem-hover{50%{transform:translate(-50%,-9px)}}
+@keyframes gem-turn{0%,100%{transform:rotateY(0) rotateZ(-4deg)}50%{transform:rotateY(24deg) rotateZ(4deg)}}
+.entrance{position:fixed;inset:0;z-index:120;background:linear-gradient(#ae3a6fdb,#9d3464ee),url('assets/kingdom.jpg') center/cover;display:grid;place-items:center;padding:18px}
+.entrance-box{width:min(760px,100%);max-height:95svh;overflow:auto;background:radial-gradient(ellipse at 5% 80%,#f5d5995c,transparent 65%),linear-gradient(155deg,#fffdf5,#ffe6f1);border:3px solid #ffe5a2;box-shadow:0 0 0 6px #cf669489,0 0 80px #ffd9785e,0 20px 50px #4b162d99;border-radius:26px;display:grid;grid-template-columns:38% 62%;overflow:hidden;position:relative;align-items:center;padding:22px 22px 22px 4px;text-align:center;animation:panel-in .7s both}
+.entrance-princess{width:100%;height:300px;object-fit:contain;filter:drop-shadow(0 13px 12px #af467450);animation:bob 4s ease-in-out infinite}
+.entrance-content{padding:13px 13px 13px 3px;position:relative}
+.entrance-content h1{font-family:Georgia,serif;font-size:clamp(31px,5vw,55px);line-height:1.1;color:#8e2e5a;margin:8px 0 4px;letter-spacing:-1.4px}
+.entrance-content p{color:#a0466e;font-size:18px;font-weight:800;line-height:1.4;margin:15px 0 24px}
+.entrance-content .primary{font-size:21px;min-height:58px;padding:14px 25px;box-shadow:0 5px 0 #8b2d57,0 7px 20px #bb43783f}
+.entrance-content .quiet-link{display:block;margin:16px auto 0;padding:7px 11px;color:#aa5078;background:transparent;text-decoration:underline;font-weight:800}
+.entrance-crown{font-size:36px;color:#b78726;text-shadow:0 1px #fff}
+@media(max-width:680px){.entrance-box{display:flex;flex-direction:column;padding:8px 15px 20px}.entrance-princess{height:180px}.entrance-content{padding:3px}.entrance-content h1{font-size:33px}.entrance-content p{font-size:16px;margin:9px 0 16px}.entrance-content .primary{font-size:18px;min-height:49px}.entrance-crown{display:none}.match-showcase{gap:5px}.cinema-card-pair{min-height:155px}.royal-reward{height:185px}.floating-crystal{top:0}.faceted-gem{width:72px;height:86px}.chest-image{width:185px;height:130px}.reward-rays{inset:-8%}.reward-rings{width:130px;height:130px}.cinema-card{border-radius:12px}}
+@media(prefers-reduced-motion:reduce){.cinematic{display:none!important}.card-back:before{animation:none}.reward-rays,.reward-rings i,.faceted-gem,.floating-crystal{animation:none}}
+body.reduce-motion .cinematic{display:none!important}

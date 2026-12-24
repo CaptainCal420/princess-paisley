@@ -1,0 +1,88 @@
+/* A single, generous interactive breathing orb, with soft wind lines that travel
+   inward while inhaling and outward while exhaling. No motion is necessary to operate. */
+.affirmation-ceremony .now-breathe {
+  min-width: min(270px, 100%); min-height: 58px; font-size: 21px; margin-top: 12px;
+}
+.breathing-ceremony { overflow:hidden; padding-top:24px; padding-bottom:30px; }
+.breathing-ceremony .breath-visual.wind-orb-wrap {
+  --orb-size: 204px;
+  width:min(390px,100%); height:clamp(245px,35vh,310px);
+  position:relative; isolation:isolate; display:grid; place-items:center;
+  margin:8px auto 7px; overflow:visible;
+}
+.wind-halo { position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(ellipse at center,#dcae7a45 0%,#d579a44c 28%,#ffa4cd10 58%,transparent 73%);
+  opacity:.8; transform:scale(.95); transition:transform 3.5s ease-in-out,opacity 2s ease-in-out;
+}
+.wind-orb-wrap[data-phase=inhale] .wind-halo{transform:scale(1.18);opacity:1}
+.wind-orb-wrap[data-phase=exhale] .wind-halo{transform:scale(.85);opacity:.65;transition-duration:4s}
+.breathing-ceremony .wind-orb{
+  width:var(--orb-size);height:var(--orb-size); margin:0; border-radius:50%; border:2px solid #ffe3a2;
+  color:#fff7da; font-size:inherit; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:6px;
+  padding:18px; position:relative; z-index:2; cursor:pointer; touch-action:manipulation;
+  background:radial-gradient(ellipse at 36% 22%,#c6af8d,#8c385e 25%,#ac396f 59%,#a23668 90%);
+  box-shadow:inset 0 0 0 5px #eacb8040,inset 0 0 45px #ffe0a24f,0 0 0 9px #dd93b24d,0 0 35px #ffdc8b6b,0 12px 24px #49182f9e;
+  transition:transform 3.5s cubic-bezier(.3,.16,.23,.98),box-shadow 1.5s ease,background 2s;
+}
+.breathing-ceremony .wind-orb::before { content:""; position:absolute; inset:8px; border-radius:50%; pointer-events:none; border:1px solid #f7daa98c; }
+.breathing-ceremony .wind-orb:hover { box-shadow:inset 0 0 0 5px #eacb8058,inset 0 0 45px #ffe0a263,0 0 0 10px #dd93b258,0 0 48px #ffdc8ba0,0 11px 23px #49182fa0; }
+.breathing-ceremony .wind-orb:focus-visible{outline:3px solid #fff4b9;outline-offset:9px}
+.breathing-ceremony .wind-orb:active:not(.inhale):not(.exhale){transform:scale(.97);transition-duration:140ms}
+.breathing-ceremony .wind-orb.inhale{transform:scale(1.19);transition-duration:3.5s}
+.breathing-ceremony .wind-orb.exhale{transform:scale(.9);transition-duration:4s}
+.breath-symbol{display:block;font-size:clamp(43px,6vw,64px);line-height:1;margin:0 0 3px;filter:drop-shadow(0 0 12px #ffdc8bb5)}
+.orb-action{font:800 clamp(19px,2.5vw,25px)/1.1 "Trebuchet MS",sans-serif;max-width:95%;text-shadow:0 2px 5px #5b1d3a;display:block;}
+#orbHint {font-size:12px;line-height:1.2;color:#f9e7b7;display:block}
+#orbHint:empty{display:none}
+.breathing-ceremony .breath-state {font:700 clamp(19px,2.6vw,24px)/1.3 Georgia,serif!important;margin:8px 0 9px!important;color:#ffe9bb!important}
+.breathing-ceremony .breath-cue {min-height:2em;line-height:1.4;margin:9px auto 0;max-width:440px;color:#eedcc6!important}
+.breathing-ceremony .cycle-dots {margin:3px auto 7px;}
+.wind-streams { position:absolute; inset:0; pointer-events:none; z-index:1; }
+.wind-stream,.wind-mote{position:absolute;left:50%;top:50%;display:block;opacity:0;pointer-events:none;}
+/* Crescent-shaped soft luminous wind trails (not hard concentric circles). */
+.wind-stream{
+  width:clamp(50px,9vw,88px);height:34px;border-radius:50%;
+  border-top:2px solid #fff0d6c9;border-bottom:1px solid #ffaad750;
+  filter:drop-shadow(0 0 5px #ffdcecb2) drop-shadow(0 0 10px #ffadd96b);
+  transform-origin:0 50%;
+}
+.wind-stream::after {content:"";position:absolute;left:22%;right:14%;height:20px;top:4px;border-top:1px solid #ffdcefc3;border-radius:50%;opacity:.75}
+.wind-mote{width:5px;height:5px;border-radius:50%;background:#fff1c5;box-shadow:0 0 9px 2px #fadd8e;transform-origin:center;}
+.wind-orb-wrap[data-phase=idle] .wind-stream{
+ opacity:.28;transform:rotate(var(--angle)) translateX(127px) rotate(-48deg);animation:idle-wind 5s ease-in-out infinite;animation-delay:calc(var(--i)*-.38s)
+}
+@keyframes idle-wind {0%,100%{opacity:.13}50%{opacity:.5;transform:rotate(calc(var(--angle) + 12deg)) translateX(148px) rotate(-65deg)}}
+.wind-orb-wrap[data-phase=inhale] .wind-stream{
+ animation:wind-in 3.5s cubic-bezier(.22,.64,.23,1) both;
+ animation-delay:calc(var(--i)*37ms);
+}
+.wind-orb-wrap[data-phase=exhale] .wind-stream{
+ animation:wind-out 4s cubic-bezier(.21,.56,.23,1) both;
+ animation-delay:calc(var(--i)*42ms);
+}
+.wind-orb-wrap[data-phase=inhale] .wind-mote{animation:mote-in 3.5s ease both;animation-delay:calc(var(--i)*50ms)}
+.wind-orb-wrap[data-phase=exhale] .wind-mote{animation:mote-out 4s ease both;animation-delay:calc(var(--i)*50ms)}
+@keyframes wind-in{
+ 0%{opacity:0;transform:rotate(var(--angle)) translateX(clamp(130px,19vw,185px)) rotate(-66deg) scale(.85)}
+ 25%{opacity:.92}75%{opacity:.7}
+ 100%{opacity:0;transform:rotate(calc(var(--angle) + 100deg)) translateX(75px) rotate(-75deg) scale(.42)}
+}
+@keyframes wind-out{
+ 0%{opacity:0;transform:rotate(var(--angle)) translateX(73px) rotate(-60deg) scale(.48)}
+ 22%{opacity:.92}76%{opacity:.60}
+ 100%{opacity:0;transform:rotate(calc(var(--angle) - 110deg)) translateX(clamp(134px,19vw,186px)) rotate(-72deg) scale(1.1)}
+}
+@keyframes mote-in{0%{opacity:0;transform:rotate(var(--angle)) translateX(168px)}25%,65%{opacity:.85}100%{opacity:0;transform:rotate(calc(var(--angle) + 100deg)) translateX(62px)}}
+@keyframes mote-out{0%{opacity:0;transform:rotate(var(--angle)) translateX(84px)}25%,65%{opacity:.9}100%{opacity:0;transform:rotate(calc(var(--angle) - 105deg)) translateX(174px)}}
+@media(max-width:680px){
+ .breathing-ceremony .breath-visual.wind-orb-wrap{--orb-size:165px;width:min(310px,100%);height:225px;margin:3px auto}
+ .breathing-ceremony .wind-orb{padding:14px;gap:4px}
+ .breath-symbol{font-size:47px}
+ .orb-action{font-size:19px}
+ .wind-stream{width:52px;height:25px}
+ .breathing-ceremony .breath-state{margin:3px 0 5px!important}
+}
+@media(prefers-reduced-motion:reduce){.wind-streams{display:none}.wind-orb-wrap .wind-orb.inhale,.wind-orb-wrap .wind-orb.exhale{transform:none;transition:none}.wind-halo{transition:none!important;transform:none!important}}
+body.reduce-motion .wind-streams{display:none}
+body.reduce-motion .wind-orb-wrap .wind-orb.inhale,body.reduce-motion .wind-orb-wrap .wind-orb.exhale{transform:none;transition:none}
+body.reduce-motion .wind-halo{transition:none!important;transform:none!important}

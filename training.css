@@ -1,0 +1,152 @@
+/* Sapphire-and-gold academy styling throughout the adventure. */
+:root{--royal-cream:#fff0ca;--royal-gold:#edc777;--royal-muted:#edd0dc;--royal-shadow:#4a142d}
+body{background:#9d3464;color:var(--royal-cream)}
+body:not([data-screen=home]) .world{
+ background:linear-gradient(110deg,#9e3566e6 0%,#a23667a8 38%,#9d34659c 69%,#993363c4 100%),url('assets/castle-hall.jpg') center/cover no-repeat;
+ filter:none!important;
+}
+body:not([data-screen=home]) .world:after{background:radial-gradient(ellipse at 60% 45%,color-mix(in srgb,var(--accent) 15%,transparent),#9b346466 75%);z-index:0}
+.topbar{background:linear-gradient(120deg,#9e3564e3,#a53769bf);border:1px solid #ecca7790;box-shadow:0 8px 28px #46132ba0,inset 0 0 20px #eccf8123;backdrop-filter:blur(10px)}
+.brand b{color:#ffedbf}.brand small{color:#e8c995;letter-spacing:1.3px}
+.crest{background:radial-gradient(ellipse at center,#cf4684,#a53768);box-shadow:inset 0 0 0 2px #efca7b,0 0 15px #ea7daf4d}
+.tiara-icon{width:90%;height:90%;object-fit:contain;filter:drop-shadow(0 0 4px #fff3a9a0)}
+.entrance-tiara{display:block;width:104px;max-height:63px;object-fit:contain;margin:auto;filter:drop-shadow(0 0 14px #f8d89099)}
+.host-tiara{width:23px;height:18px;object-fit:contain}
+.round-btn,.jewel-counter{color:#ffe9bc;background:linear-gradient(135deg,#86375bb3,#a5376ad9);border:1px solid #ddbd76a0;box-shadow:0 3px 0 #531c36a8,inset 0 0 10px #cfaa5426}
+.host-glow{background:radial-gradient(ellipse at center,#fdaecf53 0%,#b642793d 40%,transparent 73%);filter:blur(4px)}
+.host-name{color:#fff0c8;background:#a13667d9;border:1px solid #efcf84a8;box-shadow:0 3px 15px #edc65b36}
+.speech{background:linear-gradient(135deg,#a6376ae8,#9d3465df);border:1px solid #d5b670a8;box-shadow:0 6px 25px #48102ab5,inset 0 0 20px #ad8b5133;backdrop-filter:blur(9px)}
+.speech:before{background:#a5376a;border-color:#d5b670a8}
+.speech p{color:#fce9d2;text-shadow:0 1px 3px #470c26}
+.speech button{color:#f8d88d;background:#87385baa;border:1px solid #dfbf745f}
+body:not([data-screen=home]) .panel {
+ background:linear-gradient(145deg,#a6376ae4,#9f3566d9 55%,#9b3466d9);
+ border:1.5px solid #d9b978a0;box-shadow:0 0 0 5px #d8b47220,0 18px 48px #4f0f2da9,inset 0 0 38px #c5a25817;
+ backdrop-filter:blur(8px);color:#ffefce;
+}
+body:not([data-screen=home]) .panel h1,body:not([data-screen=home]) .panel h2{color:#ffe8ae;text-shadow:0 2px 6px #49172e}
+body:not([data-screen=home]) .panel p, .board-tools p{color:#f4dfc4}
+body .eyebrow{color:#e9c578}
+body:not([data-screen=home]) .primary{color:#6d2444;background:linear-gradient(135deg,#fff0aa,#dfb765,#be8b42);border:1px solid #fff2bf;box-shadow:0 4px 0 #866032,0 0 18px #e7b9573a}
+body:not([data-screen=home]) .primary:hover{background:linear-gradient(135deg,#fff6cd,#f5cb76)}
+body:not([data-screen=home]) .secondary,.back-button,.hint-btn{color:#ffedc4;background:linear-gradient(145deg,#833b5baa,#a5376ac0);border:1px solid #dbba77a0;box-shadow:0 3px 0 #5e1f3c}
+body:not([data-screen=home]) .footer-btn{background:#a13667ad;color:#ffe9b3;border:1px solid #d7b46b78;box-shadow:0 3px 12px #4c173055}
+body:not([data-screen=home]) footer{color:#e6d0a6;text-shadow:0 1px 7px #49112b}
+.progress-block{background:#9a33658c;border:1px solid #dabd6f65;color:#ffedbc}
+.progress-track{background:#8b496681;box-shadow:inset 0 2px 5px #4b132c}
+.progress-fill{background:linear-gradient(90deg,#e15696,#ffa8cc,#ffdf77);box-shadow:0 0 11px #ffd97b;transition:width .8s ease}
+.progress-stars{color:#f9d78a}
+.board-panel .card-front,.cinema-card{
+ background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 23%,#f5db9b),#c16c90 110%);
+ border:2.5px solid #efc977;box-shadow:inset 0 0 0 2px #fff4c1a0,0 4px 0 #875c35,0 10px 15px #4e173090;
+}
+.memory-card.matched .card-front{background:radial-gradient(ellipse at 50% 22%,#fff3bb,#d9c098 70%,#998559);box-shadow:0 0 0 2px #ffe9b1,0 0 23px #ffc860a0,0 5px 0 #855b36}
+.card-name{color:#742749;font-weight:1000}
+.affirm-card{background:radial-gradient(ellipse at 50% 10%,#b63d73dd,#a13667f0);border:2px solid #d9ba74;box-shadow:inset 0 0 0 5px #dcbe6c22,0 0 40px #dcbd6435}
+.affirm-card span{color:#ffd889;text-shadow:0 0 17px #ffd88b}
+.affirm-card strong{color:#ffefc6;text-shadow:0 2px 5px #451229}
+.breath-orb{background:radial-gradient(circle at 34% 28%,#fff8d8,#d7a870 27%,#da5693 66%,#b03b71);border-color:#eed18b;box-shadow:0 0 0 12px #db81a93b,0 0 40px #e4c3756f}
+.breath-state{color:#ffe8a8!important}
+.cycle-dots span{border-color:#efcc82;background:#af3a6e}
+.cycle-dots span.done{background:#efc874;box-shadow:0 0 15px #eecb77}
+.dialog{background:linear-gradient(145deg,#a7386a,#9f3566);border-color:#d4b577;color:#fff0cf}
+.dialog h2,.dialog p,.dialog .muted{color:#f4dfbc}.setting-row{border-color:#e1c37a60}
+.training-gem{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 4px #47162d88)}
+.royal-levels{width:min(810px,98%)!important;flex-direction:column;gap:8px!important}
+.royal-levels .level-choices{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.royal-levels .level{display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap;padding:9px 6px;min-height:67px;line-height:1.1}
+.royal-levels .level strong{font-size:16px}.royal-levels .level span{font-size:13px}.royal-levels .level small{font-size:11px;opacity:.9}
+.castle-menu .kingdom .earned{width:34px;height:34px;display:grid;place-items:center;padding:2px}
+.pending-coronation{margin:12px auto 0;display:flex;width:max-content;max-width:100%;background:linear-gradient(145deg,#fff0b9,#deb15a);color:#6e2546}
+.jewel-slot{background:#9f3566;border-color:#cbb0747c;width:64px;height:64px;padding:3px;border-radius:16px;box-shadow:inset 0 0 12px #dc73a234}
+.jewel-slot.unlocked{background:radial-gradient(#a4786850,#a53769);border-color:#e8c778;box-shadow:0 0 13px #e5b87a55,inset 0 0 13px #e4ba6a46}
+.jewel-slot.locked{filter:grayscale(1);opacity:.34}
+.jewel-slot .training-gem{filter:drop-shadow(0 0 9px #ffe29a76)}
+.collection-tiara{width:158px;height:94px;object-fit:contain;filter:drop-shadow(0 0 18px #ecc66a72)}
+.training-collection{padding:18px 20px;min-height:0}
+.level-collection{width:100%;display:flex;flex-direction:column;gap:8px;margin:7px auto 12px}
+.collection-level{display:flex;justify-content:space-between;align-items:center;gap:9px;background:#9b3464a8;border:1px solid #d3b67460;border-radius:15px;padding:8px 12px;text-align:left}
+.collection-level>div:first-child{flex:1;min-width:100px}
+.collection-level strong,.collection-level small{display:block;color:#ffebba}
+.collection-level strong{font-size:15px}.collection-level small{font-size:12px;opacity:.9;margin-top:4px}
+.collection-level .jewels-row{gap:5px;flex-wrap:nowrap;margin:0}
+.collection-level .jewel-slot{width:45px;height:45px;padding:2px;border-radius:11px}
+.collection-level .secondary{min-height:38px;font-size:13px;padding:7px 10px}
+.legacy-jewels{font-size:13px!important;opacity:.85}
+/* Slow, physically staged reveals. */
+.card-inner{transition:transform 1.2s cubic-bezier(.3,.11,.18,.98)}
+.memory-card.reveal-pulse{animation:card-rise 1.5s cubic-bezier(.16,.75,.2,1.08)}
+.memory-card.reveal-pulse .card-front:after,.memory-card.matched .card-front:after{animation:holo-sweep 1.2s .38s ease-out forwards}
+.card-grid.dealt .memory-card{animation:royal-deal .95s cubic-bezier(.17,.75,.27,1.18) backwards;animation-delay:calc(var(--i)*64ms)}
+.cinematic.pair-cinema{animation-duration:2.45s}.cinematic.deal-cinema{animation-duration:3.6s}
+.cinema-card{animation-duration:1.5s}.match-banner{animation-duration:.9s}.match-subtitle{animation-delay:.55s}
+.deal-chest{animation:chest-arrive 1s both;perspective:850px;width:min(350px,70vw);height:min(320px,65vw)}
+.chest-object{position:absolute;inset:0;perspective:850px;z-index:2}
+.chest-object img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 14px #51122ea0)}
+.chest-object .chest-closed{z-index:3;animation:closed-chest 2.5s ease both}
+.chest-object .chest-open-base{z-index:1;clip-path:inset(43% 0 0 0);animation:open-base 2.5s ease both}
+.chest-object .chest-open-lid{z-index:2;clip-path:inset(0 0 56% 0);transform-origin:50% 44%;animation:open-lid 2.5s cubic-bezier(.35,.1,.12,1) both}
+@keyframes closed-chest{0%,36%{opacity:1;transform:scale(1)}46%{opacity:1;transform:scale(1.025)}60%,100%{opacity:0;transform:scale(1)}}
+@keyframes open-base{0%,39%{opacity:0}48%,100%{opacity:1}}
+@keyframes open-lid{0%,38%{opacity:0;transform:rotateX(-86deg)}45%{opacity:1;transform:rotateX(-75deg)}76%,100%{opacity:1;transform:rotateX(0)}}
+.chest-light{animation:royal-light 3.6s ease both;z-index:1}
+@keyframes royal-light{0%,33%{opacity:0;transform:translate(-50%,-50%) scale(.6)}54%{opacity:.7}70%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}100%{opacity:.2;transform:translate(-50%,-50%) scale(1.6)}}
+.flying-cards{z-index:5}.flying-cards i{animation-duration:1.5s;animation-delay:calc(1.65s + var(--i)*85ms)}
+.royal-reward{width:min(355px,80vw);height:250px;margin:6px auto 0;perspective:700px}
+.royal-reward .chest-image{width:250px;height:205px}
+.royal-reward .chest-image .chest-light{inset:35% auto auto 50%;width:140%;height:85%}
+.reward-rays{animation:spin 18s linear infinite,royal-rays 3.3s both}
+@keyframes royal-rays{0%,47%{opacity:0}100%{opacity:.95}}
+.reward-rings{animation:royal-rays 3.3s both}
+.floating-crystal{top:0;z-index:5;animation:gem-lift-slow 3.4s cubic-bezier(.12,.72,.19,1) both,gem-hover 4s 3.4s ease-in-out infinite}
+.real-gem{display:block;width:128px;height:128px;filter:drop-shadow(0 0 15px #ffe2a470)}
+.real-gem .training-gem{animation:gem-rotate 7s ease-in-out infinite}
+@keyframes gem-lift-slow{0%,47%{opacity:0;transform:translate(-50%,155px) scale(.15)}61%{opacity:1;transform:translate(-50%,94px) scale(.63)}90%,100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes gem-rotate{0%,100%{transform:rotate(-5deg) rotateY(-12deg)}50%{transform:rotate(5deg) rotateY(12deg)}}
+.reward-spark{color:#ffdb8c;animation:royal-rays 3.3s both,float 3.2s infinite alternate}
+.reward-ceremony .jewels-row{margin:10px 0 13px}
+.reward-ceremony .jewel-slot{width:46px;height:46px}
+.reward-tiara{width:180px;max-height:128px;object-fit:contain;filter:drop-shadow(0 0 24px #f5d17c)}
+@media(max-width:680px){
+ .brand b{font-size:18px!important}
+ .host-tiara{width:15px;height:12px}
+ .royal-levels{width:100%!important;padding:7px!important}.royal-levels .level-choices{gap:3px}.royal-levels .level{min-height:62px;padding:6px 2px}
+ .royal-levels .level strong{font-size:12px}.royal-levels .level span{font-size:11px}.royal-levels .level small{font-size:10px}
+ .jewel-slot{width:46px;height:46px}.collection-level{padding:6px 5px;gap:5px}.collection-level>div:first-child{min-width:76px}.collection-level strong{font-size:12px}.collection-level small{font-size:10px}.collection-level .jewels-row{gap:3px}.collection-level .jewel-slot{width:32px;height:32px}.collection-level .secondary{font-size:11px;min-height:32px;padding:4px 5px}
+ .royal-reward{height:220px;width:min(300px,80vw)}.royal-reward .chest-image{width:215px;height:175px}.real-gem{width:112px;height:112px}
+ .reward-ceremony .jewel-slot{width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){.card-inner{transition-duration:.1s!important}.chest-object .chest-closed{opacity:0}.chest-object .chest-open-base,.chest-object .chest-open-lid,.floating-crystal{opacity:1;transform:none}.floating-crystal{transform:translateX(-50%)}}
+body.reduce-motion .card-inner{transition-duration:.1s!important}
+body.reduce-motion .chest-object .chest-closed{opacity:0}
+body.reduce-motion .chest-object .chest-open-base,body.reduce-motion .chest-object .chest-open-lid{opacity:1;transform:none}
+body.reduce-motion .floating-crystal{opacity:1;transform:translateX(-50%)}
+body[data-screen=coronation] .world{background:linear-gradient(180deg,#9d346455,#9d34659c),url('assets/castle-hall.jpg') center/cover no-repeat}
+body[data-screen=coronation] main{display:flex;align-items:center;justify-content:center;min-height:0}
+body[data-screen=coronation] #host{display:none}
+body[data-screen=coronation] #stage{width:min(850px,100%);flex:1}
+.royal-coronation{padding:24px;min-height:440px;text-align:center}
+.coronation-tiara{width:min(250px,50vw);height:145px;object-fit:contain;filter:drop-shadow(0 0 25px #f1d68b8c);animation:portal-arrive 1.2s ease both}
+.royal-quote{font-size:16px!important;line-height:1.55;max-width:650px;padding:14px 18px;background:#9b34659e;border:1px solid #d8b7726d;border-radius:16px}
+.royal-film{position:fixed;inset:0;background:#9d3465 url('assets/castle-hall.jpg') center/cover;z-index:155;overflow:hidden;display:block;isolation:isolate}
+.royal-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-1}
+.royal-film-shade{position:absolute;inset:0;background:linear-gradient(180deg,#9b346333,transparent 22%,transparent 76%,#97326170);pointer-events:none}
+.royal-film-caption{position:absolute;bottom:max(26px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:92%;color:#ffefc8;background:#9e3566dc;border:1px solid #e5c7719a;border-radius:18px;padding:12px 22px;margin:0;text-align:center;font-weight:800;font-size:clamp(16px,2.1vw,24px);text-shadow:0 2px 3px #46162c}
+@media(max-aspect-ratio:4/5){.royal-film video{object-fit:contain}.royal-film-caption{bottom:12vh;font-size:16px;padding:10px 12px}}
+@media(max-width:680px){.coronation-tiara{height:100px}.royal-coronation{padding:17px 12px}.royal-quote{font-size:14px!important}.royal-coronation .jewel-slot{width:46px;height:46px}}
+
+.face-art.extra-art{background-image:url('assets/cards-extra.webp')}
+.royal-film{background:#973261}
+.royal-film video{object-fit:contain}
+.royal-film-caption[hidden],.film-start[hidden],.royal-quote[hidden]{display:none!important}
+.film-start{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3}
+.royal-coronation{background:radial-gradient(ellipse at 50% 23%,#b53c72f7,#9c3463f7 72%);min-height:0}
+.royal-coronation h1{font-size:clamp(27px,5vw,49px);margin:10px auto}
+.royal-coronation .jewels-row{margin:12px auto}
+.gift-portrait,.ceremony-host{display:block;margin:14px auto 6px;object-fit:contain;max-width:100%;height:clamp(132px,24vh,288px)}
+.gift-portrait{aspect-ratio:16/9;height:auto;width:min(100%,49vh,510px);border-radius:30px 30px 10px 10px;box-shadow:0 0 0 2px #ffe4a7,0 8px 25px #49172f88}
+.tiara-keepsake{display:flex;flex-direction:column;align-items:center;margin:0 auto 8px;color:#ffecb6;font:bold 18px Georgia,serif;background:none;border:0;cursor:pointer}
+.tiara-keepsake:hover img{filter:drop-shadow(0 0 16px #ffd67c)}
+.tiara-earned .jewel-mini{font-size:0;display:inline-block;background:url('assets/crystal-tiara.webp') center/contain no-repeat;width:38px;height:29px}
+body[data-screen=coronation] main{align-items:safe center;overflow-y:auto}
+@media(max-height:540px) and (orientation:landscape){.royal-film-caption{font-size:16px;padding:5px 14px;bottom:8px}.royal-coronation .gift-portrait,.ceremony-host{height:110px;width:auto}.royal-coronation h1{font-size:26px;margin:4px}.royal-coronation{padding:12px}}

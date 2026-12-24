@@ -1,0 +1,83 @@
+/* Living pictures: characters are cut free of their cards so they can move. */
+.face-art.living{background-image:none!important;position:relative;overflow:visible}
+.card-front .face-art.living{background:radial-gradient(ellipse at 50% 38%,#fffdf6,#fff3da 75%);overflow:hidden}
+.world-icon .face-art.living{background:none}
+.critter,.critter-shadow{position:absolute;display:block}
+.critter{inset:0;background:url('assets/critters.webp') 0 0/1000% 500% no-repeat;transform-origin:50% 92%;will-change:transform}
+.critter-shadow{left:20%;right:20%;bottom:3%;height:9%;border-radius:50%;background:radial-gradient(ellipse,#4b2f1e70,transparent 70%)}
+.castle-menu .kingdom .world-icon{overflow:visible}
+.castle-menu .kingdom .world-icon .face-art{width:112%;height:112%;margin:-12% -6% 0;translate:var(--px,0) var(--py,0);filter:drop-shadow(0 7px 6px #5914338c)}
+.world-grid{perspective:900px}
+.cinema-card .face-art.living{overflow:visible}
+.next-kingdom .face-art{margin:0}
+
+.critter.go-hop{animation:go-hop 1.7s ease-in-out infinite}
+.critter.go-sway{animation:go-sway 2.8s ease-in-out infinite}
+.critter.go-rock{animation:go-rock 2.4s ease-in-out infinite}
+.critter.go-wag{animation:go-wag 1.5s ease-in-out infinite}
+.critter.go-stretch{animation:go-stretch 2.4s ease-in-out infinite}
+.critter.go-flap{animation:go-flap 1.15s ease-in-out infinite;transform-origin:50% 50%}
+.critter.go-buzz{animation:go-buzz 1.5s ease-in-out infinite;transform-origin:50% 50%}
+.critter.go-scoot{animation:go-scoot 2.2s ease-in-out infinite}
+.critter.go-inch{animation:go-inch 2.1s ease-in-out infinite}
+.critter.go-leap{animation:go-leap 2s ease-in-out infinite}
+.critter.go-drive{animation:go-drive 1.9s ease-in-out infinite}
+.critter.go-fly{animation:go-fly 2.6s ease-in-out infinite;transform-origin:50% 50%}
+.critter.go-hover{animation:go-fly 2s ease-in-out infinite;transform-origin:50% 20%}
+.critter.go-launch{animation:go-launch 2.6s ease-in-out infinite}
+.critter.go-sail{animation:go-sail 3s ease-in-out infinite}
+.critter.go-roll{animation:go-roll 2.6s ease-in-out infinite;transform-origin:50% 55%}
+.critter-shadow{animation:shadow-soft 1.7s ease-in-out infinite}
+.critter-shadow.go-flap,.critter-shadow.go-buzz,.critter-shadow.go-fly,.critter-shadow.go-hover,.critter-shadow.go-launch{opacity:.5}
+@keyframes shadow-soft{35%{scale:.8}}
+@keyframes go-hop{0%,58%,100%{transform:none}8%{transform:scale(1.07,.9)}26%{transform:translateY(-11%) scale(.96,1.05)}42%{transform:scale(1.06,.93)}50%{transform:scale(.98,1.02)}}
+@keyframes go-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) scale(1.03)}}
+@keyframes go-rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes go-wag{0%,60%,100%{transform:none}10%,30%{transform:rotate(-6deg)}20%,40%{transform:rotate(6deg)}}
+@keyframes go-stretch{0%,100%{transform:none}45%,60%{transform:scale(.95,1.1)}}
+@keyframes go-flap{0%,100%{transform:translateY(-1%) scaleX(1)}50%{transform:translateY(-8%) scaleX(.62)}}
+@keyframes go-buzz{0%,100%{transform:translate(-4%,0) rotate(-5deg)}25%{transform:translate(3%,-7%) rotate(3deg)}50%{transform:translate(5%,-2%) rotate(5deg)}75%{transform:translate(-2%,-8%) rotate(-2deg)}}
+@keyframes go-scoot{0%,100%{transform:translateX(-5%)}12%,36%{transform:translateX(-2%) rotate(-2deg)}24%,48%{transform:translateX(3%) rotate(2deg)}60%,80%{transform:translateX(5%)}}
+@keyframes go-inch{0%,100%{transform:translateX(-4%)}40%{transform:translateX(0) scale(.86,1.09)}70%{transform:translateX(4%) scale(1.05,.97)}}
+@keyframes go-leap{0%,50%,100%{transform:none}10%{transform:scale(1.08,.86)}28%{transform:translateY(-17%) rotate(-7deg)}42%{transform:scale(1.06,.92)}}
+@keyframes go-drive{0%,100%{transform:translateX(-4%)}20%{transform:translate(-1%,-2%) rotate(-1.6deg)}40%{transform:translate(3%,0)}55%{transform:translate(4%,-2%) rotate(1.2deg)}75%{transform:translateX(1%)}}
+@keyframes go-fly{0%,100%{transform:translate(-3%,1%) rotate(3deg)}50%{transform:translate(4%,-9%) rotate(-6deg)}}
+@keyframes go-launch{0%,100%{transform:none}14%,22%,30%{transform:translateX(-1.6%)}18%,26%{transform:translateX(1.6%)}60%{transform:translateY(-16%) scale(.97,1.03)}}
+@keyframes go-sail{0%,100%{transform:rotate(-6deg) translateY(1%)}50%{transform:rotate(6deg) translateY(-4%)}}
+@keyframes go-roll{0%,100%{transform:translateX(-7%) rotate(-20deg)}50%{transform:translateX(7%) rotate(20deg)}}
+/* only cards that are face up are awake */
+.memory-card:not(.flipped):not(.matched) .critter,.memory-card:not(.flipped):not(.matched) .critter-shadow{animation:none;will-change:auto}
+/* the picture jumps out when a pair is found */
+.cinema-card .critter{animation-duration:.75s!important}
+.cinema-card .cinema-art{animation:burst-out .6s .3s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes burst-out{from{scale:.55}to{scale:1.14}}
+
+/* real 3D canvases */
+.real-gem,.gift-stage,.gift-reveal{position:relative}.gift-reveal{position:absolute}
+.view3d{position:absolute;pointer-events:none}
+.real-gem .view3d{inset:-24%;width:148%;height:148%}
+.real-gem.has-3d>img{visibility:hidden}
+.gift-stage .view-back,.gift-stage .view-front{inset:0;width:100%;height:100%}
+.gift-stage .view-back{z-index:0}.gift-stage .view-front{z-index:3}
+.gift-stage.has-3d .doll{z-index:1;inset:0 0 11%;height:89%}
+.gift-stage.has-3d .gift-reveal{z-index:4}
+.gift-reveal .view-only{inset:-4%;width:108%;height:108%;filter:drop-shadow(0 0 16px #ffe39b99)}
+.gift-reveal.has-3d>img{visibility:hidden}
+.gift-reveal>img{animation:present 2.6s ease-in-out infinite}
+@keyframes present{0%,100%{transform:perspective(700px) rotateY(-24deg)}50%{transform:perspective(700px) rotateY(24deg) translateY(-4%)}}
+.jewel-slot.unlocked .training-gem{animation:jewel-turn 4.5s ease-in-out infinite;animation-delay:calc(var(--n,0)*.3s)}
+@keyframes jewel-turn{0%,100%{transform:perspective(300px) rotateY(-28deg)}50%{transform:perspective(300px) rotateY(28deg) scale(1.06)}}
+.outfit-item.owned:hover img,.outfit-item.owned:active img{animation:present 1.4s ease-in-out}
+.has-3d .view3d,.critter{backface-visibility:hidden}
+body.reduce-motion .critter,body.reduce-motion .critter-shadow,body.reduce-motion .training-gem,body.reduce-motion .gift-reveal>img{animation:none!important}
+
+/* Paisley: light blush veils, so the meadow and the pink hall shine through; headings carry their own shadow */
+.entrance{background:linear-gradient(115deg,#ffd9e833,#fff0f51a 50%,#ffd0e238),url('assets/kingdom.jpg') center/cover no-repeat}
+.entrance-box{background:linear-gradient(135deg,#d0608feb,#b5487af2)}
+body[data-screen=home] .world{background:linear-gradient(180deg,#b84a7c4d 0%,#c2588833 40%,#b0467873 72%,#9a3566c4 100%),url('assets/castle-hall.jpg') center/cover no-repeat}
+body[data-screen=home] .world:after{background:radial-gradient(ellipse at center,#a2366900 40%,#98336140)}
+body:not([data-screen=home]) .world{background:linear-gradient(110deg,#c4588a80 0%,#cc6a9552 38%,#c65f8d4d 69%,#b4487a80 100%),url('assets/castle-hall.jpg') center/cover no-repeat}
+body:not([data-screen=home]) .world:after{background:radial-gradient(ellipse at 60% 45%,#ffd9e812,#9b346433 80%)}
+.castle-menu h1,.castle-menu h1+p,footer,.footer{text-shadow:0 1px 2px #5c1238,0 2px 10px #7a1d4ce0,0 0 22px #7a1d4ca8}
+@media(max-width:680px){.host-name{display:none}}
+.names-title~* input::placeholder,.name-grid input::placeholder{color:#ffdbe9cc;opacity:1}

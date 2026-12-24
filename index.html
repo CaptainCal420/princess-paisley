@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c24d84"><meta name="description" content="Princess Paisley: a magical memory adventure for little Paisley.">
+<title>Princess Paisley</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css?v=p2"><link rel="stylesheet" href="magic.css?v=p2"><link rel="stylesheet" href="journey.css?v=p2">
+<link rel="stylesheet" href="castle-menu.css?v=p2">
+<link rel="stylesheet" href="training.css?v=p2">
+<link rel="stylesheet" href="breathing.css?v=p2">
+<link rel="stylesheet" href="gifts.css?v=p2"><link rel="stylesheet" href="living.css?v=p2">
+</head>
+<body data-screen="home">
+<div id="world" class="world"><div class="starscape" aria-hidden="true"></div></div>
+<div class="game-shell">
+<header class="topbar">
+ <button class="brand" id="brand" aria-label="Return to the kingdom map"><span class="crest" aria-hidden="true"><img class="tiara-icon" src="assets/crystal-tiara.webp" alt=""></span><span><b>Princess Training</b><small>WITH PRINCESS PAISLEY</small></span></button>
+ <div class="header-tools"><button class="jewel-counter" id="treasure" aria-label="Open Royal Collection"><span class="jewel-mini">✦</span><span id="jewelCount">0 / 5</span><span class="collection-label">Jewels</span></button><button id="soundToggle" class="round-btn" aria-label="Mute sound" title="Sound">♫</button><button id="settingsBtn" class="round-btn" aria-label="Grown-up settings" title="Grown-up settings">⚙</button></div>
+</header>
+<main id="main" tabindex="-1">
+ <section id="host" class="host">
+  <div class="host-glow"></div><span class="sparkle sp-a">✦</span><span class="sparkle sp-b">✧</span><span class="sparkle sp-c">✦</span>
+  <div class="host-name"><img class="host-tiara" src="assets/crystal-tiara.webp" alt=""> PRINCESS PAISLEY</div>
+  <div id="princess" class="princess"><img class="idle-pose" src="assets/princess.png" alt="Princess Paisley, with long golden-blonde hair and a rose-pink gown, waves hello."/><img class="cheer-pose" src="assets/princess-cheer.webp" alt="" aria-hidden="true"/><div class="princess-fallback">👸🏻</div><span class="twinkle">🌟</span></div>
+  <div class="speech"><button id="speakBtn" aria-label="Hear Princess Paisley again" title="Hear Princess Paisley">🔊</button><p id="hostSpeech" aria-live="polite">Hello, little Paisley! Let's go on a magical adventure together!</p></div>
+ </section>
+ <section id="stage" aria-live="off"></section>
+</main>
+<footer><span>Made with love for little Paisley <span class="heart">♥</span></span><button id="homeBtn" class="footer-btn">🏰 Kingdom map</button><button id="practiceBtn" class="footer-btn">✿ Calm corner</button></footer>
+</div>
+<div id="particles" aria-hidden="true"></div>
+<div id="modal" class="modal" hidden></div>
+<div class="entrance" id="entrance"><div class="entrance-box"><img class="entrance-princess" src="assets/princess.png" alt="Princess Paisley"><div class="entrance-content"><div class="entrance-crown"><img class="entrance-tiara" src="assets/crystal-tiara.webp" alt=""></div><h1>Princess Paisley</h1><p>Welcome to your magical kingdom, little Paisley!</p><button class="primary" id="enterGame">✦ &nbsp; Begin your adventure</button><button class="quiet-link" id="enterQuiet">Play quietly</button></div></div></div><div class="journey" id="journey" hidden aria-label="Opening journey through the enchanted forest and castle" role="dialog" aria-modal="true"><video id="journeyVideo" src="assets/castle-adventure.mp4" poster="assets/journey-poster.jpg" preload="auto" playsinline webkit-playsinline disablepictureinpicture aria-label="Travel through the forest, enter the castle, and meet Princess Paisley"></video><div class="journey-film-shade"></div><button id="skipJourney" class="journey-control">Skip intro</button><div class="journey-hud"><p id="journeyStatus" aria-live="polite">Traveling to the kingdom…</p><div class="journey-track" aria-hidden="true"><span id="journeyProgress"></span></div></div><p id="journeyCaption" class="journey-caption" aria-live="off" hidden></p><div class="journey-arrival"></div></div><script src="journey.js?v=p2"></script><script src="progress.js?v=p2"></script><script src="magic.js?v=p2"></script><script src="voices.js?v=p2"></script><script src="gifts.js?v=p2"></script><script src="three.min.js"></script><script src="living.js?v=p2"></script><script src="game.js?v=p2"></script><script src="theater.js?v=p2"></script>
+</body>
+</html>

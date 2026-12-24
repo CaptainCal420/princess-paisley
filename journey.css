@@ -1,0 +1,49 @@
+/* Cinematic start screen and full-screen forest flight. */
+.entrance{background:linear-gradient(115deg,#9d3465a6,#ae3a6e70 50%,#a13665b0),url('assets/kingdom.jpg') center/cover no-repeat;overflow:hidden;isolation:isolate}
+.entrance:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 23% 69%,#ffd48130 0%,transparent 47%),radial-gradient(ellipse at 76% 28%,#f59bc150,transparent 55%);z-index:-1}
+.entrance-box{width:min(870px,94vw);background:radial-gradient(ellipse at 15% 65%,#f4b6d05c,transparent 64%),linear-gradient(150deg,#a5376af2,#b23b70e8 65%,#9f3765df);border:2px solid #f7d98b;box-shadow:0 0 0 6px #f8e2a729,0 15px 90px #4a112b9c,inset 0 0 30px #f7d98b26;border-radius:32px;padding:14px 35px 14px 0;grid-template-columns:44% 56%;backdrop-filter:blur(12px);overflow:hidden;min-height:430px;isolation:isolate}
+.entrance-box:before{content:"";position:absolute;inset:8px;border-radius:24px;border:1px solid #f7d98b55;pointer-events:none}
+.entrance-box:after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 24% 50%,#fb93c02e,transparent 38%);pointer-events:none}
+.entrance-princess{height:420px;max-height:65svh;filter:drop-shadow(0 15px 24px #4b182f77);animation:gentle-princess 5s ease-in-out infinite}
+.entrance-content{padding:26px 12px 26px 12px}
+.entrance-crown{font-size:53px;line-height:1;color:#f8d580;text-shadow:0 2px #815a22,0 0 26px #ffe4a477;margin:0 0 9px}
+.entrance-content h1{color:#fff4d1;line-height:1.04;font-size:clamp(36px,6vw,67px);text-shadow:0 2px 0 #69163b,0 0 20px #f5a0c538;letter-spacing:-1.1px;margin:0 0 15px}
+.entrance-content p{color:#fedcea;text-shadow:0 2px 5px #5b183766;font-size:clamp(17px,2.2vw,21px);margin:0 0 26px;line-height:1.4}
+.entrance-content .primary{background:linear-gradient(140deg,#fff3c6,#f9d171 52%,#d99b47);color:#7d2a4f;border:1px solid #fff5d0;box-shadow:0 4px 0 #946430,0 0 22px #ffc95a45;min-height:64px;font-size:22px;padding:15px 31px;position:relative;overflow:hidden}
+.entrance-content .primary:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 22%,#fff8 48%,transparent 68%);transform:translateX(-125%);animation:entrance-glint 5s ease-in-out infinite}
+.entrance-content .primary:active{transform:translateY(3px);box-shadow:0 1px 0 #946430}
+.entrance-content .quiet-link{color:#fad1e3;font-size:16px;text-decoration:none;margin:18px auto 0;border:1px solid #ffe4f060;border-radius:15px;padding:9px 17px}
+@keyframes gentle-princess{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes entrance-glint{0%,72%{transform:translateX(-125%)}88%,100%{transform:translateX(125%)}}
+.journey{position:fixed;inset:0;z-index:130;background:#a43767 url('assets/journey-poster.jpg') center/cover no-repeat;display:block;overflow:hidden;isolation:isolate;opacity:1;transition:opacity .72s ease}
+.journey[hidden]{display:none!important}
+.journey:before{content:"";position:absolute;inset:-12px;background:inherit;filter:blur(16px);z-index:-2;opacity:.45}
+.journey video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-1;display:block}
+.journey-film-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#9933624d 0%,transparent 18%,transparent 70%,#99336270 100%);box-shadow:inset 0 0 100px #561d361a}
+.journey-control{position:absolute;top:max(18px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));background:#a03565cf;border:1px solid #f9e2a9a0;color:#fff2cf;padding:12px 21px;border-radius:15px;font-size:16px;font-weight:800;min-height:47px;backdrop-filter:blur(8px);box-shadow:0 5px 18px #541c345e;cursor:pointer;z-index:2}
+.journey-control:hover,.journey-control:focus-visible{background:#b43c71;color:#fff;outline:3px solid #ffdf93;outline-offset:3px}
+.journey-hud{position:absolute;left:max(25px,env(safe-area-inset-left));right:max(25px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+.journey-hud p{margin:0;color:#fff8dc;text-shadow:0 2px 10px #551c36;font-family:Georgia,serif;font-size:clamp(17px,2.1vw,24px);font-weight:700;letter-spacing:.4px}
+.journey-track{width:min(320px,70vw);height:8px;border-radius:20px;background:#f5ddaa50;box-shadow:0 0 0 1px #ffefb766,inset 0 1px 5px #6c244455;overflow:hidden}
+.journey-track span{display:block;height:100%;width:0%;border-radius:20px;background:linear-gradient(90deg,#ffecb4,#ffd177,#fff6d0);box-shadow:0 0 12px #ffecb2;transition:width .16s linear}
+.journey-arrival{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at center,#fff7d9c9,#ffdc8f55 32%,transparent 70%);transition:opacity .55s ease;mix-blend-mode:screen}
+.journey.arriving{opacity:0;pointer-events:none}
+.journey.arriving .journey-arrival{opacity:.7}
+.journey:not(.playing) .journey-track span{min-width:7%;animation:waiting 1.7s ease-in-out infinite}
+@keyframes waiting{50%{opacity:.4}}
+@media(max-aspect-ratio: 4/5){.journey video{object-fit:contain;background:#9c346230}.journey-film-shade{background:linear-gradient(180deg,#9d346538,transparent 30%,transparent 75%,#9b346182)}}
+@media(max-width:680px){.entrance-box{display:flex;flex-direction:column;justify-content:center;min-height:0;padding:12px 18px 25px;max-height:94svh;width:min(94vw,530px);border-radius:25px}.entrance-content{padding:5px 5px 0}.entrance-princess{height:min(300px,44svh);max-height:44svh}.entrance-crown{font-size:34px}.entrance-content h1{font-size:clamp(33px,9vw,50px);margin-bottom:7px}.entrance-content p{margin:8px 0 16px;font-size:17px}.entrance-content .primary{font-size:18px;min-height:53px;padding:12px 23px}.entrance-content .quiet-link{margin-top:12px}.journey-control{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));padding:10px 16px}}
+@media(prefers-reduced-motion:reduce){.entrance-princess,.entrance-content .primary:before,.journey:not(.playing) .journey-track span{animation:none}.journey,.journey-arrival,.journey-track span{transition:none}}
+/* The last shot is a speaking close-up; subtitles live below the face. */
+.journey-caption{
+ position:absolute;z-index:3;left:50%;bottom:max(25px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:92%;
+ margin:0;padding:11px 24px;border:1px solid #e8c78190;border-radius:20px;
+ background:#9e3565d9;color:#fff5d6;text-align:center;
+ font:700 clamp(16px,2vw,24px)/1.4 "Trebuchet MS",sans-serif;
+ box-shadow:0 5px 22px #4f0f2d65;backdrop-filter:blur(8px);pointer-events:none;
+}
+.journey-caption[hidden]{display:none}
+.journey[data-scene=princess] .journey-hud{display:none}
+.journey[data-scene=princess] .journey-film-shade{background:linear-gradient(180deg,#97326125,transparent 20%,transparent 76%,#97326155)}
+.journey.arriving{transition-duration:.85s}
+@media(max-aspect-ratio:4/5){.journey[data-scene=princess] video{object-fit:contain}.journey-caption{bottom:clamp(28px,13vh,140px);padding:11px 14px;font-size:16px}}
